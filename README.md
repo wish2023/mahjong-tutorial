@@ -71,6 +71,7 @@ An interactive web application to teach you how to play Singapore Mahjong throug
 ## Technical Details
 
 - **Pure HTML/CSS/JavaScript** - No frameworks or dependencies required
+- **Modular ES6 Architecture** - Clean, maintainable code structure
 - **Responsive design** - Works on desktop, tablet, and mobile
 - **Smooth animations** - Modern CSS transitions and effects
 - **Interactive elements** - Clickable tiles with hover effects
@@ -79,10 +80,32 @@ An interactive web application to teach you how to play Singapore Mahjong throug
 
 ```
 /new_project/
-  ├── index.html      # Main HTML structure
-  ├── styles.css      # All styling and animations
-  ├── script.js       # Game logic and interactivity
-  └── README.md       # This file
+  ├── index.html           # Main HTML entry point
+  ├── src/
+  │   ├── app.js          # Main application coordinator
+  │   ├── components/
+  │   │   ├── TileRenderer.js       # Tile rendering component
+  │   │   └── NavigationManager.js  # Section navigation
+  │   ├── modules/
+  │   │   ├── practice/
+  │   │   │   └── PracticeModeManager.js  # Practice mode logic
+  │   │   └── scoring/
+  │   │       └── ScoreCalculator.js      # Scoring system
+  │   ├── utils/
+  │   │   └── HandValidator.js      # Hand validation logic
+  │   ├── data/
+  │   │   └── tiles.js             # Tile data and utilities
+  │   └── styles/
+  │       ├── main.css             # Main CSS entry point
+  │       ├── base.css             # Base styles
+  │       ├── navigation.css       # Navigation styling
+  │       ├── tiles.css            # Tile-specific styles
+  │       ├── home.css             # Home section styles
+  │       ├── practice.css         # Practice mode styles
+  │       ├── scoring.css          # Scoring section styles
+  │       ├── gameplay.css         # Gameplay styles
+  │       └── responsive.css       # Responsive design
+  └── README.md          # This file
 ```
 
 ## Browser Compatibility

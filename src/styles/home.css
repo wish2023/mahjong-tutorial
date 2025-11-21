@@ -1,0 +1,189 @@
+/* Home Section Styles */
+.welcome-card {
+    text-align: center;
+}
+
+.welcome-card h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.welcome-card p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.learning-path h3 {
+    margin-bottom: 2rem;
+    color: #34495e;
+    font-size: 1.8rem;
+}
+
+.progress-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.step {
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.step:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(116, 185, 255, 0.4);
+}
+
+.step:active {
+    transform: translateY(-2px) scale(1.01);
+}
+
+.step-number {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+}
+
+.step h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.step p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+/* Step completion states */
+.step.completed {
+    background: linear-gradient(135deg, #00b894, #00a085);
+}
+
+.step.completed .step-number {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.step.completed::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.step.current {
+    background: linear-gradient(135deg, #fdcb6e, #e17055);
+    animation: pulse-step 2s ease-in-out infinite;
+}
+
+@keyframes pulse-step {
+    0%, 100% {
+        box-shadow: 0 5px 20px rgba(253, 203, 110, 0.4);
+    }
+    50% {
+        box-shadow: 0 10px 30px rgba(253, 203, 110, 0.6);
+        transform: translateY(-7px) scale(1.02);
+    }
+}
+
+/* Progress indicator */
+.learning-progress {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 2rem 0;
+    border-left: 4px solid #74b9ff;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #74b9ff, #0984e3);
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    text-align: center;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* Achievement badges */
+.achievements {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.achievement-badge {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+.achievement-badge.earned {
+    background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+    border-color: #fdcb6e;
+    color: #2d3436;
+    font-weight: 600;
+}
+
+.achievement-badge.earned::before {
+    content: '🏆 ';
+}
+
+/* Responsive adjustments for home section */
+@media (max-width: 768px) {
+    .progress-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .step {
+        padding: 1rem;
+    }
+
+    .step-number {
+        width: 35px;
+        height: 35px;
+        line-height: 35px;
+        font-size: 1rem;
+    }
+
+    .welcome-card p {
+        font-size: 1rem;
+    }
+}

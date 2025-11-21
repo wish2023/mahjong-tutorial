@@ -1,0 +1,172 @@
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .main-nav {
+        gap: 0.5rem;
+    }
+
+    .nav-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .content-section {
+        padding: 1rem;
+        margin: 1rem;
+    }
+
+    .content-section h2 {
+        font-size: 1.5rem;
+    }
+
+    main {
+        margin: 1rem auto;
+        padding: 0 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .main-nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .nav-btn {
+        width: 90%;
+        max-width: 300px;
+        padding: 0.8rem;
+    }
+
+    .content-section {
+        padding: 0.5rem;
+        margin: 0.5rem;
+        border-radius: 10px;
+    }
+
+    .content-section h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Landscape phone adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+    header {
+        position: relative;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .main-nav {
+        gap: 0.3rem;
+    }
+
+    .nav-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    main {
+        margin: 1rem auto;
+    }
+}
+
+/* Large desktop adjustments */
+@media (min-width: 1400px) {
+    main {
+        max-width: 1400px;
+    }
+
+    .content-section {
+        padding: 3rem;
+    }
+
+    .tile {
+        width: 60px;
+        height: 70px;
+        font-size: 1.4rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    header {
+        position: static;
+        background: white;
+        box-shadow: none;
+        border-bottom: 2px solid #333;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .content-section {
+        display: block !important;
+        background: white;
+        box-shadow: none;
+        border: 1px solid #ddd;
+        margin-bottom: 2rem;
+        page-break-inside: avoid;
+    }
+
+    .tile {
+        border: 1px solid #333;
+        background: white;
+    }
+
+    .btn {
+        display: none;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .tile {
+        border-width: 3px;
+    }
+
+    .nav-btn {
+        border: 2px solid transparent;
+    }
+
+    .nav-btn.active {
+        border-color: white;
+    }
+
+    .content-section {
+        border: 2px solid #333;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .tile:hover {
+        transform: none;
+    }
+
+    .nav-btn:hover {
+        transform: none;
+    }
+
+    .step:hover {
+        transform: none;
+    }
+}

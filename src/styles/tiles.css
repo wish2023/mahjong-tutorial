@@ -1,0 +1,176 @@
+/* Tile Section Styles */
+.tile-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.tile-category {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+}
+
+.tile-category h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.suit-group, .honor-group, .bonus-group {
+    margin-bottom: 1.5rem;
+}
+
+.suit-group h4, .honor-group h4, .bonus-group h4 {
+    color: #495057;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.tile-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    min-height: 60px;
+    align-items: center;
+}
+
+.tile {
+    width: 50px;
+    height: 60px;
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.tile:hover {
+    transform: scale(1.1) rotateY(10deg);
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.2);
+    border-color: #3498db;
+    z-index: 10;
+}
+
+.tile.selected {
+    border-color: #e74c3c;
+    background: linear-gradient(145deg, #fff5f5, #ffe8e8);
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.4);
+}
+
+/* Tile color schemes by suit */
+.tile.bamboo { color: #27ae60; }
+.tile.circle { color: #3498db; }
+.tile.character { color: #e74c3c; }
+.tile.wind { color: #9b59b6; }
+.tile.dragon { color: #f39c12; }
+.tile.flower { color: #e67e22; }
+.tile.animal { color: #8b4513; }
+
+/* Special tile animations */
+.tile.animate-flip {
+    animation: flipTile 0.6s ease-in-out;
+}
+
+.tile.animate-glow {
+    animation: glowTile 0.8s ease-in-out;
+}
+
+@keyframes flipTile {
+    0% { transform: rotateY(0deg) scale(1); }
+    50% { transform: rotateY(180deg) scale(1.1); }
+    100% { transform: rotateY(360deg) scale(1); }
+}
+
+@keyframes glowTile {
+    0%, 100% { box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); }
+    50% { box-shadow: 0 0 20px rgba(52, 152, 219, 0.6); }
+}
+
+/* Tile image styles */
+.tile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+    pointer-events: none; /* Prevents image from interfering with tile hover effects */
+}
+
+/* Special container styles for different contexts */
+.example-hand {
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+    margin: 1rem 0;
+    min-height: 60px;
+    align-items: center;
+}
+
+.example-tiles {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+}
+
+/* Tile group separators */
+.tile-separator {
+    width: 2px;
+    height: 40px;
+    background: #ddd;
+    margin: 0 0.5rem;
+}
+
+/* Tile badges for special indicators */
+.tile-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive tile sizing */
+@media (max-width: 768px) {
+    .tile {
+        width: 40px;
+        height: 50px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .tile-row {
+        justify-content: center;
+    }
+
+    .example-hand {
+        justify-content: center;
+    }
+
+    .example-tiles {
+        justify-content: center;
+    }
+}
