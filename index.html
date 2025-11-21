@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Singapore Mahjong</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🀄 Learn Singapore Mahjong</h1>
+        <nav class="main-nav">
+            <button class="nav-btn active" data-section="home">Home</button>
+            <button class="nav-btn" data-section="tiles">Tiles</button>
+            <button class="nav-btn" data-section="hands">Winning Hands</button>
+            <button class="nav-btn" data-section="practice">Practice</button>
+            <button class="nav-btn" data-section="gameplay">Gameplay</button>
+            <button class="nav-btn" data-section="scoring">Scoring</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <div class="welcome-card">
+                <h2>Welcome to Mahjong Learning!</h2>
+                <p>Learn the fundamentals of Singapore Mahjong through interactive lessons and practice.</p>
+
+                <div class="learning-path">
+                    <h3>Your Learning Path:</h3>
+                    <div class="progress-steps">
+                        <div class="step" data-target="tiles">
+                            <span class="step-number">1</span>
+                            <h4>Learn the Tiles</h4>
+                            <p>Understand the different types of mahjong tiles</p>
+                        </div>
+                        <div class="step" data-target="hands">
+                            <span class="step-number">2</span>
+                            <h4>Winning Combinations</h4>
+                            <p>Learn how to form winning hands</p>
+                        </div>
+                        <div class="step" data-target="practice">
+                            <span class="step-number">3</span>
+                            <h4>Practice Recognition</h4>
+                            <p>Test your ability to spot winning hands</p>
+                        </div>
+                        <div class="step" data-target="gameplay">
+                            <span class="step-number">4</span>
+                            <h4>Gameplay Basics</h4>
+                            <p>Learn the flow of a mahjong game</p>
+                        </div>
+                        <div class="step" data-target="scoring">
+                            <span class="step-number">5</span>
+                            <h4>Scoring System</h4>
+                            <p>Understand fans and point calculation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tiles Section -->
+        <section id="tiles" class="content-section">
+            <h2>Understanding Mahjong Tiles</h2>
+            <div class="tile-categories">
+                <div class="tile-category">
+                    <h3>Suit Tiles (108 tiles)</h3>
+                    <div class="suit-group">
+                        <h4>Bamboo (Tiao) 🎋</h4>
+                        <div class="tile-row" id="bamboo-tiles"></div>
+                        <p>Numbers 1-9, four of each</p>
+                    </div>
+                    <div class="suit-group">
+                        <h4>Circles (Bing) ⭕</h4>
+                        <div class="tile-row" id="circle-tiles"></div>
+                        <p>Numbers 1-9, four of each</p>
+                    </div>
+                    <div class="suit-group">
+                        <h4>Characters (Wan) 🈚</h4>
+                        <div class="tile-row" id="character-tiles"></div>
+                        <p>Numbers 1-9, four of each</p>
+                    </div>
+                </div>
+
+                <div class="tile-category">
+                    <h3>Honor Tiles (28 tiles)</h3>
+                    <div class="honor-group">
+                        <h4>Wind Tiles (16 tiles)</h4>
+                        <div class="tile-row" id="wind-tiles"></div>
+                        <p>East, South, West, North - four of each</p>
+                    </div>
+                    <div class="honor-group">
+                        <h4>Dragon Tiles (12 tiles)</h4>
+                        <div class="tile-row" id="dragon-tiles"></div>
+                        <p>Red, Green, White - four of each</p>
+                    </div>
+                </div>
+
+                <div class="tile-category">
+                    <h3>Bonus Tiles (12 tiles)</h3>
+                    <div class="bonus-group">
+                        <h4>Flower & Season Tiles (8 tiles)</h4>
+                        <div class="tile-row" id="flower-tiles"></div>
+                        <p>Seasons: Spring, Summer, Autumn, Winter</p>
+                        <p>Flowers: Plum, Orchid, Chrysanthemum, Bamboo</p>
+                    </div>
+                    <div class="bonus-group">
+                        <h4>Animal Tiles (4 tiles)</h4>
+                        <div class="tile-row" id="animal-tiles"></div>
+                        <p>Cat, Mouse, Rooster, Centipede</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Winning Hands Section -->
+        <section id="hands" class="content-section">
+            <h2>Winning Hand Combinations</h2>
+            <div class="hands-content">
+                <div class="basic-structure">
+                    <h3>Basic Winning Structure: 4-4-4-4-2</h3>
+                    <p>A winning hand consists of:</p>
+                    <ul>
+                        <li><strong>One Eye (Pair):</strong> Two identical tiles</li>
+                        <li><strong>Four Sets:</strong> Combination of Chows, Pongs, or Kongs</li>
+                    </ul>
+                </div>
+
+                <div class="set-types">
+                    <div class="set-type">
+                        <h4>Chow (Sequence)</h4>
+                        <div class="example-hand" id="chow-example"></div>
+                        <p>Three consecutive tiles of the same suit</p>
+                    </div>
+                    <div class="set-type">
+                        <h4>Pong (Triplet)</h4>
+                        <div class="example-hand" id="pong-example"></div>
+                        <p>Three identical tiles</p>
+                    </div>
+                    <div class="set-type">
+                        <h4>Kong (Quadruplet)</h4>
+                        <div class="example-hand" id="kong-example"></div>
+                        <p>Four identical tiles</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice Section -->
+        <section id="practice" class="content-section">
+            <h2>Practice Mode</h2>
+            <div class="practice-area">
+                <div class="practice-question">
+                    <div class="practice-progress">
+                        <span id="question-number">Question 1 of 10</span>
+                        <span id="questions-remaining">9 questions remaining</span>
+                    </div>
+                    <h3>Is this a winning hand?</h3>
+                    <div class="practice-hand" id="practice-hand"></div>
+                    <div class="practice-controls">
+                        <button class="btn yes-btn">Yes - Winning Hand!</button>
+                        <button class="btn no-btn">No - Missing Something</button>
+                        <button class="btn hint-btn">Show Hint</button>
+                    </div>
+                    <div class="practice-feedback" id="practice-feedback"></div>
+                    <button class="btn next-btn" id="next-practice">Next Hand</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gameplay Section -->
+        <section id="gameplay" class="content-section">
+            <h2>Gameplay Basics</h2>
+            <div class="gameplay-content">
+                <div class="game-flow">
+                    <h3>Game Flow</h3>
+                    <ol class="game-steps">
+                        <li><strong>Setup:</strong> Each player starts with 13 tiles</li>
+                        <li><strong>Draw:</strong> Take a tile from the wall</li>
+                        <li><strong>Discard:</strong> Discard one tile</li>
+                        <li><strong>Claim:</strong> Other players can claim discards for sets</li>
+                        <li><strong>Win:</strong> Complete a winning hand and declare "Mahjong!"</li>
+                    </ol>
+                </div>
+
+                <div class="special-actions">
+                    <h3>Special Actions</h3>
+                    <div class="action-grid">
+                        <div class="action-card">
+                            <h4>Chi (Chow)</h4>
+                            <p>Claim a discard to complete a sequence</p>
+                        </div>
+                        <div class="action-card">
+                            <h4>Pong</h4>
+                            <p>Claim a discard to complete a triplet</p>
+                        </div>
+                        <div class="action-card">
+                            <h4>Kong</h4>
+                            <p>Claim a discard or upgrade a pong to a kong</p>
+                        </div>
+                        <div class="action-card">
+                            <h4>Hu (Win)</h4>
+                            <p>Declare mahjong when you have a winning hand</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scoring Section -->
+        <section id="scoring" class="content-section">
+            <h2>Scoring System - Simple Guide</h2>
+
+            <!-- Introduction -->
+            <div class="scoring-intro">
+                <h3>How Scoring Works (The Basics)</h3>
+                <div class="scoring-steps">
+                    <div class="score-step">
+                        <div class="step-icon">1</div>
+                        <div class="step-content">
+                            <h4>You Win!</h4>
+                            <p>When you complete a winning hand, you earn points</p>
+                        </div>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="score-step">
+                        <div class="step-icon">2</div>
+                        <div class="step-content">
+                            <h4>Count Your "Fans"</h4>
+                            <p>Fans are like bonus multipliers for special patterns in your hand</p>
+                        </div>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="score-step">
+                        <div class="step-icon">3</div>
+                        <div class="step-content">
+                            <h4>Calculate Points</h4>
+                            <p>More fans = More points!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What are Fans? -->
+            <div class="what-are-fans">
+                <h3>What Are "Fans"?</h3>
+                <div class="fan-explanation">
+                    <p><strong>Fans are special patterns</strong> in your winning hand that make it worth more points.</p>
+                    <p>Think of them like achievements or combos in a video game!</p>
+                    <div class="fan-formula">
+                        <div class="formula-box">
+                            <div class="formula">Your Points = 2 × 2 × 2... (double for each fan)</div>
+                            <div class="formula-simple">Or simply: 2 raised to the power of your fans</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Examples with Tiles -->
+            <div class="scoring-examples">
+                <h3>Examples with Real Hands</h3>
+
+                <div class="example-hand-score">
+                    <div class="example-header">
+                        <span class="example-badge">Example 1</span>
+                        <h4>Simple Winning Hand (1 Fan)</h4>
+                    </div>
+                    <div class="example-tiles" id="score-example-1"></div>
+                    <div class="example-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Pattern:</span>
+                            <span class="breakdown-value">All Chows (sequences only)</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Fans:</span>
+                            <span class="breakdown-value">1 fan</span>
+                        </div>
+                        <div class="breakdown-item highlight">
+                            <span class="breakdown-label">Score:</span>
+                            <span class="breakdown-value">4 points (2 doubled once = 4)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-hand-score">
+                    <div class="example-header">
+                        <span class="example-badge">Example 2</span>
+                        <h4>All Pongs Hand (2 Fans)</h4>
+                    </div>
+                    <div class="example-tiles" id="score-example-2"></div>
+                    <div class="example-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Pattern:</span>
+                            <span class="breakdown-value">All Pongs (triplets only)</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Fans:</span>
+                            <span class="breakdown-value">2 fans</span>
+                        </div>
+                        <div class="breakdown-item highlight">
+                            <span class="breakdown-label">Score:</span>
+                            <span class="breakdown-value">8 points (2 → 4 → 8 after doubling twice)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-hand-score">
+                    <div class="example-header">
+                        <span class="example-badge">Example 3</span>
+                        <h4>Pure One Suit Hand (3 Fans)</h4>
+                    </div>
+                    <div class="example-tiles" id="score-example-3"></div>
+                    <div class="example-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Pattern:</span>
+                            <span class="breakdown-value">All tiles from ONE suit only</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Fans:</span>
+                            <span class="breakdown-value">3 fans</span>
+                        </div>
+                        <div class="breakdown-item highlight">
+                            <span class="breakdown-label">Score:</span>
+                            <span class="breakdown-value">16 points (2 → 4 → 8 → 16 after doubling 3 times)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Fan Patterns -->
+            <div class="common-fans">
+                <h3>Most Common Fan Patterns (What You'll See)</h3>
+                <div class="fan-list">
+                    <div class="fan-item">
+                        <div class="fan-value">1 Fan</div>
+                        <div class="fan-details">
+                            <h4>All Chows</h4>
+                            <p>Your hand has only sequences (no triplets)</p>
+                            <span class="points-badge">= 4 points</span>
+                        </div>
+                    </div>
+                    <div class="fan-item">
+                        <div class="fan-value">1 Fan</div>
+                        <div class="fan-details">
+                            <h4>Self-Draw (Zi Mo)</h4>
+                            <p>You drew the winning tile yourself (didn't claim someone's discard)</p>
+                            <span class="points-badge">= 4 points</span>
+                        </div>
+                    </div>
+                    <div class="fan-item">
+                        <div class="fan-value">2 Fans</div>
+                        <div class="fan-details">
+                            <h4>All Pongs</h4>
+                            <p>Your hand has only triplets (no sequences)</p>
+                            <span class="points-badge">= 8 points</span>
+                        </div>
+                    </div>
+                    <div class="fan-item">
+                        <div class="fan-value">3 Fans</div>
+                        <div class="fan-details">
+                            <h4>Pure One Suit</h4>
+                            <p>All your tiles are from the same suit (Bamboo, Circle, or Character)</p>
+                            <span class="points-badge">= 16 points</span>
+                        </div>
+                    </div>
+                    <div class="fan-item">
+                        <div class="fan-value">3 Fans</div>
+                        <div class="fan-details">
+                            <h4>All Honors</h4>
+                            <p>Your hand has only Wind and Dragon tiles</p>
+                            <span class="points-badge">= 16 points</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Calculator -->
+            <div class="score-calculator">
+                <h3>Try It Yourself - Score Calculator</h3>
+                <p class="calculator-intro">Adjust the fans and see how your score changes!</p>
+
+                <div class="calculator-interactive">
+                    <div class="fan-slider-container">
+                        <label for="fan-slider">Number of Fans:</label>
+                        <input type="range" id="fan-slider" min="0" max="5" value="1" step="1">
+                        <span class="fan-display" id="fan-display">1 Fan</span>
+                    </div>
+
+                    <div class="calculation-visual">
+                        <div class="calc-step">
+                            <div class="calc-label">Start with:</div>
+                            <div class="calc-value">2 points</div>
+                        </div>
+                        <div class="calc-arrow">×</div>
+                        <div class="calc-step">
+                            <div class="calc-label">Double it:</div>
+                            <div class="calc-value" id="doubling-text">1 time</div>
+                        </div>
+                        <div class="calc-arrow">=</div>
+                        <div class="calc-step final">
+                            <div class="calc-label">Final Score:</div>
+                            <div class="calc-value-big" id="final-score-big">2</div>
+                            <div class="calc-subtext">points</div>
+                        </div>
+                    </div>
+
+                    <div class="calculation-explanation" id="calc-explanation">
+                        With <strong>1 fan</strong>, you double your base score once: 2 × 2 = <strong>2 points</strong>
+                    </div>
+
+                    <div class="score-reference">
+                        <h4>Quick Reference:</h4>
+                        <table class="score-table">
+                            <tr>
+                                <th>Fans</th>
+                                <th>Calculation</th>
+                                <th>Points</th>
+                            </tr>
+                            <tr>
+                                <td>0</td>
+                                <td>2 (base)</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>2 × 2</td>
+                                <td>4</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>2 × 2 × 2</td>
+                                <td>8</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>2 × 2 × 2 × 2</td>
+                                <td>16</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>2 × 2 × 2 × 2 × 2</td>
+                                <td>32</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>2 × 2 × 2 × 2 × 2 × 2</td>
+                                <td>64</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Takeaways -->
+            <div class="scoring-summary">
+                <h3>Key Takeaways</h3>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <div class="takeaway-icon">✓</div>
+                        <p><strong>Fans = Patterns</strong><br>Special combinations in your hand</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <div class="takeaway-icon">×</div>
+                        <p><strong>More Fans = More Points</strong><br>Each fan doubles your score</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <div class="takeaway-icon">⚡</div>
+                        <p><strong>Start Simple</strong><br>Focus on 1-2 fan hands as a beginner</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <div class="takeaway-icon">📈</div>
+                        <p><strong>Fans Stack</strong><br>You can have multiple patterns in one hand!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
